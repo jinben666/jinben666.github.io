@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = 'jikao-3.0.0';
+const VERSION = 'jikao-3.0.0-1';
 const CACHE_PREFIX = 'jikao-';
 const CORE = [
   './',
@@ -56,7 +56,9 @@ async function networkFirst(req) {
     const res = await fetch(req);
     if (res && res.ok) {
       const cache = await caches.open(VERSION);
-      cache.put(req, res.clone());
+      try {
+        await cache.put(req, res.clone());
+      } catch (err) {}
     }
     return res;
   } catch (err) {
@@ -75,6 +77,10 @@ async function cacheFirst(req) {
   const hit = await cache.match(req);
   if (hit) return hit;
   const res = await fetch(req);
-  if (res && res.ok) cache.put(req, res.clone());
+  if (res && res.ok) {
+    try {
+      await cache.put(req, res.clone());
+    } catch (err) {}
+  }
   return res;
 }
