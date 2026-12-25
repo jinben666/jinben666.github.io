@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = 'jikao-3.0.0-1';
+const VERSION = 'jikao-3.0.0-2';
 const CACHE_PREFIX = 'jikao-';
 const CORE = [
   './',
